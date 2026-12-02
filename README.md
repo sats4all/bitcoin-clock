@@ -1,24 +1,30 @@
-# Bitcoin Clock PWA v5
+# Bitcoin Clock PWA v6
 
 Mobile-first retro split-flap Bitcoin dashboard.
 
-## v5 – rotation layout change
-- Removes JavaScript viewport-height measurement based on `visualViewport`.
-- Uses CSS dynamic viewport sizing (`100dvh`) and safe-area padding instead.
-- Keeps the existing portrait and landscape layouts, visual design, data endpoints, and 60-second refresh.
-- Changes the service-worker cache name to `bitcoin-clock-v5-dvh-layout` so installed clients can receive the new shell.
-- Footer credit remains `Developed by sats4all`.
+## v6 — iOS Home Screen rotation / viewport correction
+
+- Replaces the `100dvh`-based vertical centering with a stable `100svh` viewport and flex centering.
+- Keeps the document in normal flow; does not use `position: fixed` on `body` or the app shell.
+- Adds the Apple Home Screen web-app metadata, including `black-translucent` status-bar style. This metadata must be present when the Home Screen app is installed.
+- Updates the service-worker cache to `bitcoin-clock-v6-stable-viewport` so the new shell is installed and old `bitcoin-clock-*` caches are removed on activation.
+- Preserves the v5 data feeds, refresh intervals, visual design, split-flap animation, and `Developed by sats4all` credit.
+
+## Important iPhone installation step
+
+Because iOS reads `apple-mobile-web-app-status-bar-style` at installation time, updating the website alone may not repair an already-installed Home Screen app. Remove the old Bitcoin Clock icon from the Home Screen, then add the updated website to the Home Screen again after v6 has been published.
 
 ## Files
-- `index.html` – page structure
-- `styles.css` – layout and visual styling
-- `app.js` – live Bitcoin/network data and block-age timer
-- `sw.js` – offline app-shell cache
-- `manifest.webmanifest` – PWA metadata
-- `icon.svg` – app icon
 
-## Deploy
-Upload all seven files to the repository root and overwrite existing files.
+Upload all files in this folder to the root of the `bitcoin-clock` GitHub Pages repository:
+- `index.html`
+- `styles.css`
+- `app.js`
+- `sw.js`
+- `manifest.webmanifest`
+- `icon.svg`
+- `README.md`
 
-## Note on testing
-The JavaScript, manifest, local asset references, CSS structure, and ZIP contents are checked before release. Actual iOS Home Screen rotation behavior still requires confirmation on the target iPhone; desktop browser emulation cannot fully reproduce iOS standalone viewport behavior.
+## Data sources
+
+Live data is fetched from the public mempool.space API. The app refreshes market/network data every 60 seconds and updates the last-block age every second. Live data requires an internet connection.
