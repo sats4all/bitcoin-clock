@@ -1,30 +1,3 @@
-// Keep the clock vertically centred when iOS returns from landscape to portrait.
-(function syncViewportHeight() {
-  let raf = 0;
-  const measure = () => {
-    // visualViewport is more reliable on iOS when the screen rotates or browser chrome changes.
-    const height = window.visualViewport?.height || window.innerHeight || document.documentElement.clientHeight;
-    if (height > 0) document.documentElement.style.setProperty("--app-height", `${Math.round(height)}px`);
-    // Force layout after the new viewport height has been applied.
-    document.body.getBoundingClientRect();
-  };
-  const update = () => {
-    cancelAnimationFrame(raf);
-    raf = requestAnimationFrame(() => requestAnimationFrame(measure));
-  };
-  const settleAfterRotation = () => {
-    update();
-    // iOS can report the old height briefly; re-measure as its rotation animation settles.
-    [120, 300, 600, 900].forEach(delay => setTimeout(update, delay));
-  };
-  window.addEventListener("resize", update, { passive: true });
-  window.visualViewport?.addEventListener("resize", update, { passive: true });
-  window.addEventListener("orientationchange", settleAfterRotation, { passive: true });
-  window.addEventListener("pageshow", settleAfterRotation);
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) settleAfterRotation(); });
-  update();
-})();
-
 const API="https://mempool.space/api",HALVING_INTERVAL=210000,$=id=>document.getElementById(id);
 function fmtInt(n){return Number(n).toLocaleString("en-US",{maximumFractionDigits:0})}
 function fmtPrice(n){return Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}

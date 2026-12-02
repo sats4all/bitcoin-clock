@@ -1,25 +1,24 @@
-# Bitcoin Clock PWA v2
+# Bitcoin Clock PWA v5
 
-Mobile-first retro split-flap Bitcoin dashboard with responsive portrait, landscape and desktop layouts.
+Mobile-first retro split-flap Bitcoin dashboard.
 
-## Visual updates
-- Individual split-flap tiles with subtle animation on changed digits.
-- Dark brushed-metal-inspired cabinet, inset panels and corner screws.
-- Improved iPhone safe-area spacing and landscape layout.
-- Desktop-friendly wider layout.
-- Footer credit: `Developed by sats4all`.
+## v5 – rotation layout change
+- Removes JavaScript viewport-height measurement based on `visualViewport`.
+- Uses CSS dynamic viewport sizing (`100dvh`) and safe-area padding instead.
+- Keeps the existing portrait and landscape layouts, visual design, data endpoints, and 60-second refresh.
+- Changes the service-worker cache name to `bitcoin-clock-v5-dvh-layout` so installed clients can receive the new shell.
+- Footer credit remains `Developed by sats4all`.
 
-## Live data
-Uses the same public mempool.space endpoints as v1: BTC/USD, block height, latest block timestamp, 3-day hashrate estimate and recommended fastest fee. Data refreshes every 60 seconds; block age updates every second.
+## Files
+- `index.html` – page structure
+- `styles.css` – layout and visual styling
+- `app.js` – live Bitcoin/network data and block-age timer
+- `sw.js` – offline app-shell cache
+- `manifest.webmanifest` – PWA metadata
+- `icon.svg` – app icon
 
-## Notes
-No API keys are required. The PWA shell is cached for basic offline loading; live data requires internet. iOS may suspend background updates.
+## Deploy
+Upload all seven files to the repository root and overwrite existing files.
 
-Version 4 rotation-centering fix: viewport height is re-measured from iOS visualViewport after orientation changes, with follow-up measurements while the rotation transition settles. The JavaScript measures the iOS visual viewport after resize/orientation changes and repeats measurements while the rotation transition settles. CSS uses that measured height for the page layout. The service-worker cache name is bumped to v4 so installed PWAs fetch the updated files.
-
-## Verification performed
-- JavaScript syntax checked with Node.js.
-- Manifest JSON parsed successfully.
-- All local files referenced by the HTML and service-worker shell are present.
-- ZIP archive integrity checked.
-- Automated iOS Safari/PWA rotation testing is not available in this environment; the final portrait → landscape → portrait test must be done on the iPhone.
+## Note on testing
+The JavaScript, manifest, local asset references, CSS structure, and ZIP contents are checked before release. Actual iOS Home Screen rotation behavior still requires confirmation on the target iPhone; desktop browser emulation cannot fully reproduce iOS standalone viewport behavior.
