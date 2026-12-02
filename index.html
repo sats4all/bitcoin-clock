@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11100e">
+  <meta name="description" content="A minimal retro Bitcoin clock.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Bitcoin Clock</title>
+</head>
+<body>
+  <main class="clock-shell">
+    <header class="topline">
+      <div class="brand"><span class="bitcoin-mark">₿</span><span>BITCOIN CLOCK</span></div>
+      <div class="live"><span class="live-dot"></span><span id="connection">CONNECTING</span></div>
+    </header>
+
+    <section class="price-panel" aria-label="Bitcoin price">
+      <div class="eyebrow">BITCOIN PRICE <span class="unit">USD</span></div>
+      <div class="price digits" id="price">--,---.--</div>
+      <div class="price-foot"><span id="price-updated">WAITING FOR MARKET DATA</span></div>
+    </section>
+
+    <section class="data-grid" aria-label="Bitcoin network data">
+      <article class="data-cell">
+        <div class="eyebrow">BLOCK HEIGHT</div>
+        <div class="value digits" id="block-height">---,---</div>
+        <div class="subvalue" id="block-age">LAST BLOCK · --:-- AGO</div>
+      </article>
+      <article class="data-cell">
+        <div class="eyebrow">NEXT HALVING</div>
+        <div class="value digits" id="halving">---,---</div>
+        <div class="subvalue">BLOCKS REMAINING</div>
+      </article>
+      <article class="data-cell">
+        <div class="eyebrow">NETWORK HASHRATE</div>
+        <div class="value digits" id="hashrate">--- EH/s</div>
+        <div class="subvalue">WEEKLY NETWORK ESTIMATE</div>
+      </article>
+      <article class="data-cell">
+        <div class="eyebrow">MEMPOOL FEE</div>
+        <div class="value digits" id="fee">-- sat/vB</div>
+        <div class="subvalue">NEXT BLOCK · FASTEST</div>
+      </article>
+    </section>
+
+    <footer class="bottomline">
+      <div class="sats-label">SATS PER USD</div>
+      <div class="sats digits" id="sats">---</div>
+      <div class="footer-meta"><span id="last-refresh">DATA NOT YET LOADED</span><span>₿ 21,000,000</span></div>
+      <div class="error" id="error" role="status" aria-live="polite"></div>
+    </footer>
+  </main>
+  <script src="./app.js" defer></script>
+</body>
+</html>
