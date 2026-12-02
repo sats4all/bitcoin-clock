@@ -1,22 +1,27 @@
-// Recalculate the iPhone viewport after returning from landscape to portrait.
+// Keep the clock vertically centred when iOS returns from landscape to portrait.
 (function syncViewportHeight() {
   let raf = 0;
+  const measure = () => {
+    // visualViewport is more reliable on iOS when the screen rotates or browser chrome changes.
+    const height = window.visualViewport?.height || window.innerHeight || document.documentElement.clientHeight;
+    if (height > 0) document.documentElement.style.setProperty("--app-height", `${Math.round(height)}px`);
+    // Force layout after the new viewport height has been applied.
+    document.body.getBoundingClientRect();
+  };
   const update = () => {
     cancelAnimationFrame(raf);
-    raf = requestAnimationFrame(() => {
-      const height = window.innerHeight || document.documentElement.clientHeight;
-      if (height > 0) document.documentElement.style.setProperty("--app-height", `${height}px`);
-      document.documentElement.getBoundingClientRect();
-    });
+    raf = requestAnimationFrame(() => requestAnimationFrame(measure));
+  };
+  const settleAfterRotation = () => {
+    update();
+    // iOS can report the old height briefly; re-measure as its rotation animation settles.
+    [120, 300, 600, 900].forEach(delay => setTimeout(update, delay));
   };
   window.addEventListener("resize", update, { passive: true });
-  window.addEventListener("orientationchange", () => {
-    update();
-    setTimeout(update, 150);
-    setTimeout(update, 450);
-  }, { passive: true });
-  window.addEventListener("pageshow", update);
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) update(); });
+  window.visualViewport?.addEventListener("resize", update, { passive: true });
+  window.addEventListener("orientationchange", settleAfterRotation, { passive: true });
+  window.addEventListener("pageshow", settleAfterRotation);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) settleAfterRotation(); });
   update();
 })();
 

@@ -14,3 +14,5 @@ Uses the same public mempool.space endpoints as v1: BTC/USD, block height, lates
 
 ## Notes
 No API keys are required. The PWA shell is cached for basic offline loading; live data requires internet. iOS may suspend background updates.
+
+Version 3 rotation-centering fix: viewport height is re-measured from iOS visualViewport after orientation changes, with follow-up measurements while the rotation transition settles. The service-worker cache name is bumped so installed PWAs fetch the updated files.
