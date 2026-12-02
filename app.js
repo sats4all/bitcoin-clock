@@ -1,3 +1,25 @@
+// Recalculate the iPhone viewport after returning from landscape to portrait.
+(function syncViewportHeight() {
+  let raf = 0;
+  const update = () => {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      const height = window.innerHeight || document.documentElement.clientHeight;
+      if (height > 0) document.documentElement.style.setProperty("--app-height", `${height}px`);
+      document.documentElement.getBoundingClientRect();
+    });
+  };
+  window.addEventListener("resize", update, { passive: true });
+  window.addEventListener("orientationchange", () => {
+    update();
+    setTimeout(update, 150);
+    setTimeout(update, 450);
+  }, { passive: true });
+  window.addEventListener("pageshow", update);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) update(); });
+  update();
+})();
+
 const API="https://mempool.space/api",HALVING_INTERVAL=210000,$=id=>document.getElementById(id);
 function fmtInt(n){return Number(n).toLocaleString("en-US",{maximumFractionDigits:0})}
 function fmtPrice(n){return Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
