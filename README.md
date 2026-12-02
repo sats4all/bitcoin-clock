@@ -28,3 +28,11 @@ Upload all files in this folder to the root of the `bitcoin-clock` GitHub Pages 
 ## Data sources
 
 Live data is fetched from the public mempool.space API. The app refreshes market/network data every 60 seconds and updates the last-block age every second. Live data requires an internet connection.
+
+
+## V7 prototype changes
+- BTC price polling increased from 60 seconds to 15 seconds (public mempool.space price endpoint).
+- Last-block age is now a dedicated split-flap counter that advances every second.
+- Subtle amber live-indicator pulse.
+- Slightly larger, individually offset screws and restrained patina accents.
+- V6 remains unchanged; this is a separate preview prototype and has not been published.
