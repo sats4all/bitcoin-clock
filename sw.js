@@ -1,4 +1,4 @@
-const CACHE="bitcoin-clock-v8-kraken-depth";
+const CACHE="bitcoin-clock-v9-layout-round-screws";
 const SHELL=["./","./index.html","./styles.css","./app.js","./manifest.webmanifest","./icon.svg"];
 self.addEventListener("install",event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)));self.skipWaiting()});
 self.addEventListener("activate",event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith("bitcoin-clock-")&&key!==CACHE).map(key=>caches.delete(key)))));self.clients.claim()});

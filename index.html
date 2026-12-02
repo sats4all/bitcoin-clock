@@ -26,11 +26,15 @@
     <div class="price-foot"><span id="price-updated">WAITING FOR MARKET DATA</span><span class="price-source">KRAKEN SPOT</span></div>
   </section>
   <section class="data-grid" aria-label="Bitcoin network data">
-    <article class="data-cell recessed"><div class="eyebrow">BLOCK HEIGHT</div><div class="flap-display value digits" id="block-height">---,---</div><div class="subvalue">CURRENT TIP</div></article>
-    <article class="data-cell recessed"><div class="eyebrow">NEXT HALVING</div><div class="flap-display value digits" id="halving">---,---</div><div class="subvalue">BLOCKS REMAINING</div></article>
-    <article class="data-cell recessed"><div class="eyebrow">NETWORK HASHRATE</div><div class="flap-display value digits" id="hashrate">--- EH/s</div><div class="subvalue">3-DAY NETWORK ESTIMATE</div></article>
-    <article class="data-cell recessed"><div class="eyebrow">MEMPOOL FEE</div><div class="flap-display value digits" id="fee">-- sat/vB</div><div class="subvalue">NEXT BLOCK · FASTEST</div></article>
-    <article class="data-cell last-block-cell recessed"><div class="eyebrow">TIME SINCE LAST BLOCK</div><div class="flap-display value digits last-block-value" id="block-age">--:--:--</div><div class="subvalue">HOURS · MINUTES · SECONDS</div></article>
+    <div class="data-column block-column" aria-label="Block information">
+      <article class="data-cell recessed"><div class="eyebrow">BLOCK HEIGHT</div><div class="flap-display value digits" id="block-height">---,---</div><div class="subvalue">CURRENT TIP</div></article>
+      <article class="data-cell last-block-cell recessed"><div class="eyebrow">TIME SINCE LAST BLOCK</div><div class="flap-display value digits last-block-value" id="block-age">--:--:--</div><div class="subvalue">HOURS · MINUTES · SECONDS</div></article>
+    </div>
+    <div class="data-column network-column" aria-label="Network metrics">
+      <article class="data-cell recessed"><div class="eyebrow">NEXT HALVING</div><div class="flap-display value digits" id="halving">---,---</div><div class="subvalue">BLOCKS REMAINING</div></article>
+      <article class="data-cell recessed"><div class="eyebrow">NETWORK HASHRATE</div><div class="flap-display value digits" id="hashrate">--- EH/s</div><div class="subvalue">3-DAY NETWORK ESTIMATE</div></article>
+      <article class="data-cell recessed"><div class="eyebrow">MEMPOOL FEE</div><div class="flap-display value digits" id="fee">-- sat/vB</div><div class="subvalue">NEXT BLOCK · FASTEST</div></article>
+    </div>
   </section>
   <footer class="bottomline">
     <div class="sats-label">SATS PER USD</div>

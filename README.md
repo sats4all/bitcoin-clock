@@ -1,8 +1,8 @@
-# Bitcoin Clock PWA — V8
+# Bitcoin Clock PWA — V9
 
-V8 is built on the working V6 layout baseline and the V7 visual prototype. It remains in the existing `bitcoin-clock` GitHub Pages repository and keeps the existing public URL.
+V9 is built on the working V6 layout baseline and the V7 visual prototype. It remains in the existing `bitcoin-clock` GitHub Pages repository and keeps the existing public URL.
 
-## V8 changes
+## V9 changes
 - BTC/USD last-trade price now uses Kraken's public Spot WebSocket ticker (`XBT/USD`) for event-driven live updates, rather than relying on a 15-second polling interval as the primary feed.
 - The displayed price refresh timestamp changes when a ticker message arrives. The price itself is shown to two decimals, so it may remain visually unchanged when the market moves by less than one cent.
 - A 15-second mempool.space REST fallback is retained when the Kraken ticker has not delivered a message for 45 seconds.
@@ -22,3 +22,11 @@ Upload the seven files in this ZIP directly to the root of the existing `bitcoin
 
 ## Testing note
 The source files and package can be statically checked before upload. A real iPhone Home Screen PWA test and live Kraken connection test must be completed after publication on the user's device.
+
+
+## V9 changes
+- Keeps the V8 Kraken Spot WebSocket ticker and mempool.space fallback unchanged.
+- Restores the small round, aged machine screws from V7.
+- Returns to a thinner, clearer split-flap hinge line while retaining restrained tile depth.
+- Reorganizes the portrait dashboard into two columns: Block Height and Time Since Last Block on the left; Next Halving, Network Hashrate and Mempool Fee stacked on the right.
+- Keeps Sats per USD at the bottom and retains the existing PWA layout/safe-area behavior.
